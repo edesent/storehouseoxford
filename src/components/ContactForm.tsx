@@ -72,7 +72,7 @@ export default function ContactForm({
             type="email"
             autoComplete="email"
             className="field"
-            placeholder="you@example.com"
+            placeholder="Email address"
           />
         </div>
         <div>

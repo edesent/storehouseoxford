@@ -11,7 +11,7 @@ export default function Home() {
           The hero. John 6:12 — the fragments gather into the lit house.
          ---------------------------------------------------------------- */}
       <section className="grain relative overflow-hidden border-b border-navyline/50 bg-navy">
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-24 lg:pt-24">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-14 sm:px-8 sm:gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-20 lg:pt-20">
           <div>
             <p className="eyebrow text-gold">Oxford, North Carolina</p>
 
@@ -22,11 +22,13 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="mt-9 max-w-xl font-display text-2xl leading-snug text-cream sm:text-[2rem]">
-              Gather the Remain. Build The StoreHouse.
+            <p className="mt-8 max-w-xl font-display text-[1.75rem] leading-[1.15] text-cream sm:text-[2.6rem]">
+              Gather the Remain.
+              <br />
+              Build The StoreHouse.
             </p>
 
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/75">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/75">
               A house of refuge, restoration and preparation where people encounter Jesus,
               discover their purpose and become who God has called them to be.
             </p>
@@ -41,8 +43,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="-mx-2 sm:mx-0">
-            <StoreHouse className="w-full" />
+          <div className="-mx-3 sm:mx-0 lg:-mr-6">
+            <StoreHouse className="w-full max-w-[34rem] mx-auto lg:max-w-none" />
           </div>
         </div>
 
