@@ -7,9 +7,11 @@ import { church } from "@/lib/site";
  * Add a kind (e.g. "pantry", "ride") by writing another *Message() function
  * below and a branch in POST.
  *
- * Messages go to FORM_WEBHOOK_URL — a Slack (or Teams) incoming webhook — so
- * they reach the pastor's phone in seconds. Until that is set the endpoint
- * answers 503 and the form honestly tells people to message the church on Facebook.
+ * Messages are emailed to the pastor through Resend (RESEND_API_KEY, FORM_TO,
+ * optional FORM_FROM), with Reply-To set to the visitor when they left an
+ * email. FORM_WEBHOOK_URL (Slack/Teams) still works as well, or instead.
+ * Until one of them is set the endpoint answers 503 and the form honestly
+ * tells people to message the church on Facebook.
  *
  * Spam defences: a signed load-time token (GET) that must be at least 3
  * seconds old, a honeypot field, a per-IP rate limit, an allowlist of fields,
@@ -20,7 +22,7 @@ import { church } from "@/lib/site";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SECRET = process.env.FORM_SECRET || process.env.FORM_WEBHOOK_URL || "";
+const SECRET = process.env.FORM_SECRET || process.env.RESEND_API_KEY || process.env.FORM_WEBHOOK_URL || "";
 const MIN_FILL_MS = 3000;
 const MAX_AGE_MS = 1000 * 60 * 60 * 6;
 
@@ -121,6 +123,27 @@ function contactMessage(b: Body) {
   };
 }
 
+// The messages are written in Slack markdown; strip the marks for a plain email.
+const plain = (t: string) =>
+  t.replace(/\*([^*\n]+)\*/g, "$1").replace(/(^|\n)_([^_\n]+)_/g, "$1$2").replace(/(^|\n)>/g, "$1");
+
+async function sendEmail(key: string, to: string, text: string, visitorEmail: string, host: string) {
+  const replyTo = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(visitorEmail) ? visitorEmail : undefined;
+  const subject = plain(text.split("\n")[0]).replace(` — ${church.short} website`, "").replace(/^\W+/, "");
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: process.env.FORM_FROM || `${church.short} website <forms@dfd.llc>`,
+      to: to.split(",").map((a) => a.trim()),
+      subject: `[Website] ${subject}`,
+      text: `${plain(text)}\n\n—\nSent from the form on ${host}.${replyTo ? " Reply to this email to answer them." : ""}`,
+      ...(replyTo && { reply_to: replyTo }),
+    }),
+  });
+  if (!res.ok) throw new Error(`resend ${res.status} ${await res.text().catch(() => "")}`);
+}
+
 export async function POST(request: Request) {
   const raw = await request.text();
   if (raw.length > 12_000) return NextResponse.json({ error: "Too long." }, { status: 413 });
@@ -148,8 +171,10 @@ export async function POST(request: Request) {
   if ("spam" in built) return fake();
   if ("error" in built) return NextResponse.json({ error: built.error }, { status: 400 });
 
+  const resendKey = process.env.RESEND_API_KEY;
+  const to = process.env.FORM_TO;
   const webhook = process.env.FORM_WEBHOOK_URL;
-  if (!webhook) {
+  if (!(resendKey && to) && !webhook) {
     return NextResponse.json(
       {
         error:
@@ -160,13 +185,21 @@ export async function POST(request: Request) {
   }
 
   try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: built.text }),
-    });
-    if (!res.ok) throw new Error(String(res.status));
-  } catch {
+    if (resendKey && to) {
+      const visitorEmail = clean(body.kind === "prayer" ? body.contact : body.email, 120);
+      const host = request.headers.get("host") || "the website";
+      await sendEmail(resendKey, to, built.text, visitorEmail, host);
+    }
+    if (webhook) {
+      const res = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: built.text }),
+      });
+      if (!res.ok) throw new Error(`webhook ${res.status}`);
+    }
+  } catch (err) {
+    console.error("form delivery failed", err);
     return NextResponse.json(
       { error: "We couldn’t send that just now. Please message us on Facebook instead." },
       { status: 502 },
