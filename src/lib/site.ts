@@ -16,7 +16,7 @@
  *    It is their mail, not their meeting place.
  */
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://storehouseoxford.elijahdesent.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.storehouseox.com";
 
 /**
  * Preview hosts stay out of search. Once NEXT_PUBLIC_SITE_URL is set to the
