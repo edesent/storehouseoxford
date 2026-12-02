@@ -193,8 +193,19 @@ body {
   }
 }
 
+/*
+ * The dash setup lives INSIDE the keyframes on purpose. If it sat on
+ * .house-line itself, anything that suppresses animations — a screenshot tool,
+ * prefers-reduced-motion — would leave the house stuck at dashoffset 1400,
+ * i.e. invisible. This way "no animation" means "already drawn".
+ */
 @keyframes draw {
+  from {
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+  }
   to {
+    stroke-dasharray: 1400;
     stroke-dashoffset: 0;
   }
 }
@@ -206,8 +217,6 @@ body {
   animation: lamp 2.2s ease-out 0.7s both;
 }
 .js .house-line {
-  stroke-dasharray: 1400;
-  stroke-dashoffset: 1400;
   animation: draw 2.4s ease-out 0.15s both;
 }
 
@@ -217,8 +226,6 @@ body {
     animation: none;
   }
   .js .house-line {
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
     animation: none;
   }
 }

@@ -11,7 +11,7 @@ export default function Home() {
           The hero. John 6:12 — the fragments gather into the lit house.
          ---------------------------------------------------------------- */}
       <section className="grain relative overflow-hidden border-b border-navyline/50 bg-navy">
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-14 sm:px-8 sm:gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-20 lg:pt-20">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-5 pb-12 pt-14 sm:px-8 sm:gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-28 lg:pt-20">
           <div>
             <p className="eyebrow text-gold">Oxford, North Carolina</p>
 
