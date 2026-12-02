@@ -75,7 +75,7 @@ Preview: https://storehouseoxford.elijahdesent.com (hidden from search engines; 
 - **Events expire by themselves.** Each event has `endsOn`; the pages re-render
   hourly (`revalidate = 3600` in `layout.tsx`). Keep that line.
 - **Forms** post to `/api/form`, which sends to the Slack/Teams webhook in
-  `FORM_WEBHOOK_URL`. Until that env var is set, the form tells people to call
+  `FORM_WEBHOOK_URL`. Until that env var is set, the form tells people to message the church on Facebook
   the church. Spam defences: signed load-time token, honeypot, rate limit, no
   links in free text. The contact form’s reasons and its thank-you message
   (“You’re connected to the House!”) are your own wording, copied across.
@@ -108,10 +108,8 @@ made for you. Nothing here is on the site as a certainty.
    “…equipped through biblical truth to live faithfully and prepare for *the
    truth to live faithfully and prepare for* the return of Jesus Christ.” I
    printed it once. Check I cut the right half.
-7. **The phone number**, (919) 939-3462, is the one on your grant request. It is
-   also publicly listed for Divine Nature Ministries Inc. in the Granville
-   Chamber directory. Confirm it is the number you want the public to call, or
-   send a different one.
+7. **No phone number on the site** (removed 2026-12-02 at the pastor's request).
+   Contact is the form, Facebook and the mailing address.
 8. **Photos.** Only two authentic photographs of yours exist anywhere online:
    the studio portrait of the two of you (used on `/` and `/about` — it sits
    directly above “Meet Our Senior Leaders” on your own site, which is how I
@@ -137,7 +135,7 @@ made for you. Nothing here is on the site as a certainty.
 
 - Real church photos only. No stock photos and no AI images.
 - No “Watch live” button unless they really stream.
-- The phone number is stored base64 (`phoneB64`) and assembled in the browser by `src/components/Phone.tsx`. Never type the digits into a page.
+- No phone number on the site. Do not add one back unless the church asks.
 - No raw email addresses on the site. Link to `/contact`.
 
 ## Going live

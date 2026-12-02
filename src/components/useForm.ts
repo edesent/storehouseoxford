@@ -29,13 +29,13 @@ export function useForm(kind: FormKind) {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          setError(data.error || "Something went wrong. Please call the church.");
+          setError(data.error || "Something went wrong. Please message us on Facebook instead.");
           setStatus("error");
           return;
         }
         setStatus("sent");
       } catch {
-        setError("We couldn’t reach the server. Please call the church.");
+        setError("We couldn’t reach the server. Please message us on Facebook instead.");
         setStatus("error");
       }
     },

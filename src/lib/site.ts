@@ -41,8 +41,6 @@ export const church = {
   welcome: "House of Prayer | Praise | Worship. Christ at the Center.",
   tagline: "A place to belong. A people to become.",
   motto: "Gathering the Scattered. Restoring the Broken. Reaching The City.",
-  /** `printf 9199393462 | base64` — never type the digits into a page. */
-  phoneB64: "OTE5OTM5MzQ2Mg==",
   /** Oxford itself. Their published address is a mailbox, not a meeting place. */
   mapsUrl: "https://www.google.com/maps?q=Oxford,+NC+27565",
   facebook: "https://www.facebook.com/share/1CNQEqePMV/",

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import PhotoBand from "@/components/PhotoBand";
-import Phone from "@/components/Phone";
 import { church, giving, pillars } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -115,9 +114,6 @@ export default function Give() {
               <h2 className="eyebrow text-gold">Questions about giving</h2>
               <p className="mt-4 leading-relaxed text-cream/75">
                 Ask. Nobody will put you on a list for asking.
-              </p>
-              <p className="mt-5">
-                <Phone className="time text-lg hover:text-gold" />
               </p>
               <Link href="/contact" className="btn btn-line mt-6">
                 Send a message

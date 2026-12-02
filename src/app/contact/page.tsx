@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import PageHead from "@/components/PageHead";
-import Phone from "@/components/Phone";
 import PrayerForm from "@/components/PrayerForm";
 import { church, contactTopics } from "@/lib/site";
 
@@ -52,12 +51,6 @@ export default function Contact() {
             <div className="mt-8 border border-navyline/40 p-7">
               <h2 className="eyebrow text-gold">Or reach us directly</h2>
               <dl className="mt-5 space-y-4 text-cream/80">
-                <div>
-                  <dt className="text-sm text-cream/50">Phone</dt>
-                  <dd className="time mt-1 text-lg">
-                    <Phone className="hover:text-gold" />
-                  </dd>
-                </div>
                 <div>
                   <dt className="text-sm text-cream/50">Facebook</dt>
                   <dd className="mt-1">

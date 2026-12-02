@@ -9,7 +9,7 @@ import { church } from "@/lib/site";
  *
  * Messages go to FORM_WEBHOOK_URL — a Slack (or Teams) incoming webhook — so
  * they reach the pastor's phone in seconds. Until that is set the endpoint
- * answers 503 and the form honestly tells people to call the church.
+ * answers 503 and the form honestly tells people to message the church on Facebook.
  *
  * Spam defences: a signed load-time token (GET) that must be at least 3
  * seconds old, a honeypot field, a per-IP rate limit, an allowlist of fields,
@@ -153,7 +153,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Our online form isn’t connected yet. Please call the church — we’d love to hear from you.",
+          "Our online form isn’t connected yet. Please message us on Facebook — we’d love to hear from you.",
       },
       { status: 503 },
     );
@@ -168,7 +168,7 @@ export async function POST(request: Request) {
     if (!res.ok) throw new Error(String(res.status));
   } catch {
     return NextResponse.json(
-      { error: "We couldn’t send that just now. Please call the church instead." },
+      { error: "We couldn’t send that just now. Please message us on Facebook instead." },
       { status: 502 },
     );
   }

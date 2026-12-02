@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import PhotoBand from "@/components/PhotoBand";
-import Phone from "@/components/Phone";
 import { church, services, pillars } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -81,9 +80,6 @@ export default function Visit() {
               </p>
               <p className="mt-3 text-sm text-cream/50">
                 That is our mailbox, not a meeting place — please don’t drive to it on a Sunday.
-              </p>
-              <p className="mt-5">
-                <Phone className="time text-lg hover:text-gold" />
               </p>
             </div>
           </div>

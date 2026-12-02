@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Phone from "@/components/Phone";
 import Wordmark from "@/components/Wordmark";
 import { church, nav, pastor } from "@/lib/site";
 
@@ -31,9 +30,6 @@ export default function Footer() {
           <div>
             <h2 className="eyebrow text-gold">Reach us</h2>
             <ul className="mt-5 space-y-3 text-cream/75">
-              <li>
-                <Phone className="time hover:text-gold" />
-              </li>
               <li>
                 <Link href="/contact" className="hover:text-gold">
                   Send us a message
