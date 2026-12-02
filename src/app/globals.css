@@ -1,16 +1,35 @@
 @import "tailwindcss";
 
-/* TODO(demo) colours from THEIR logo, sign, building or old site. */
+/*
+ * Colours lifted straight off their own material:
+ *  --night  their Square site's <meta name="theme-color"> #111a37, darkened a touch
+ *  --navy   the background of their logo files (Remnant (2).png measures ~#0E1A47)
+ *  --cream  the fill of the "The StoreHouse" wordmark
+ *  --gold   their "Understanding Our City" graphic and their Facebook cover art
+ *  --glow   the lit arch in the brand image they pasted twice on their own site
+ */
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --accent: #444444;
+  --night: #0b1130;
+  --navy: #111a37;
+  --navy-lift: #18234d;
+  --navy-line: #2b3666;
+  --cream: #ede6dc;
+  --cream-dim: #b9b7bb;
+  --gold: #f0c34f;
+  --gold-deep: #c9941f;
+  --glow: #ffd79a;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-accent: var(--accent);
+  --color-night: var(--night);
+  --color-navy: var(--navy);
+  --color-navylift: var(--navy-lift);
+  --color-navyline: var(--navy-line);
+  --color-cream: var(--cream);
+  --color-creamdim: var(--cream-dim);
+  --color-gold: var(--gold);
+  --color-golddeep: var(--gold-deep);
+  --color-glow: var(--glow);
   /* Set by next/font/local variables in layout.tsx */
   --font-display: var(--font-display, ui-serif, Georgia, serif);
   --font-sans: var(--font-body, ui-sans-serif, system-ui, sans-serif);
@@ -19,12 +38,19 @@
 html {
   /* Do not set scroll-behavior: smooth here; it blanks full-page screenshots. */
   -webkit-text-size-adjust: 100%;
+  background: var(--night);
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--night);
+  color: var(--cream);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--night);
 }
 
 /* Custom classes must live in @layer components or Tailwind utilities can't override them. */
@@ -33,6 +59,95 @@ body {
   .time {
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * Their wordmark: a high-contrast italic didone, tight, with the lowercase
+   * riding under the cap. Playfair Display Italic is the closest free match.
+   */
+  .wordmark {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    line-height: 0.84;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.34em;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  /* Their grainy navy. Two sparse dot layers, not a repeating noise image. */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image:
+      radial-gradient(circle at 17% 23%, rgba(237, 230, 220, 0.5) 0.6px, transparent 0.7px),
+      radial-gradient(circle at 71% 61%, rgba(237, 230, 220, 0.4) 0.5px, transparent 0.6px),
+      radial-gradient(circle at 43% 86%, rgba(237, 230, 220, 0.35) 0.5px, transparent 0.6px),
+      radial-gradient(circle at 89% 14%, rgba(237, 230, 220, 0.4) 0.6px, transparent 0.7px);
+    background-size: 137px 149px, 191px 173px, 113px 101px, 229px 211px;
+  }
+
+  .rule {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-deep), rgba(201, 148, 31, 0.08));
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--night);
+  }
+  .btn-gold:hover {
+    background: var(--glow);
+  }
+  .btn-line {
+    border: 1px solid var(--navy-line);
+    color: var(--cream);
+  }
+  .btn-line:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .field {
+    width: 100%;
+    background: rgba(11, 17, 48, 0.6);
+    border: 1px solid var(--navy-line);
+    color: var(--cream);
+    padding: 0.8rem 0.9rem;
+    font-size: 1rem;
+  }
+  .field:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: -1px;
+    border-color: var(--gold);
+  }
+  .field::placeholder {
+    color: #8a90ad;
   }
 
   /* Scroll reveals. Content is visible without JavaScript. */
@@ -48,5 +163,62 @@ body {
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+/*
+ * John 6:12 on the home page: the scattered fragments drift in and settle into
+ * the house. One pass, then they stay put.
+ */
+@keyframes gather {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--dr)) scale(0.6);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes lamp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.js .fragment {
+  animation: gather 1.5s cubic-bezier(0.22, 0.75, 0.3, 1) both;
+}
+.js .lamp {
+  animation: lamp 2.2s ease-out 0.7s both;
+}
+.js .house-line {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: draw 2.4s ease-out 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .fragment,
+  .js .lamp {
+    animation: none;
+  }
+  .js .house-line {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
   }
 }

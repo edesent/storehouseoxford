@@ -2,12 +2,21 @@
  * Everything a pastor or volunteer is likely to change lives in this file:
  * service times, special events, giving, address and links.
  *
- * Sources: TODO(demo) list where each fact came from (their Facebook page,
- * their old site, the grant request form, Google Maps, a news article...).
+ * Sources for The StoreHouse Church, Oxford NC:
+ *  - their Square site  https://the-storehouse-nc.square.site  (all the wording)
+ *  - their Linktree     https://linktr.ee/storehousenc         (motto, Tithe.ly, merch)
+ *  - their Facebook     facebook.com/share/1CNQEqePMV          (intro lines, logo, email)
+ *  - the grant request form (phone, "Giving today: Tithe.ly", "Coming up: New Pastor")
+ *
+ * Deliberately EMPTY, because nothing published anywhere says otherwise:
+ *  - `services` — they are pre-launch; no service times exist on their site,
+ *    their Facebook page or Google. Do not invent any.
+ *  - `gatheringAddress` — the only address they publish, 506 Granville Corners
+ *    #21, is a private mailbox inside ShipOnSite Oxford (a UPS shipping outlet).
+ *    It is their mail, not their meeting place.
  */
 
-// TODO(demo) the demo's own subdomain, e.g. https://gracechapel.elijahdesent.com
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://SLUG.elijahdesent.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://storehouseoxford.elijahdesent.com";
 
 /**
  * Preview hosts stay out of search. Once NEXT_PUBLIC_SITE_URL is set to the
@@ -16,35 +25,39 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://SLUG.elijahd
 export const isDemo = /(\.dfd\.llc|\.vercel\.app|\.elijahdesent\.com)$/.test(new URL(siteUrl).hostname);
 
 /** The church's own time zone. Every "today" and "next service" is worked out here. */
-export const TZ = "America/New_York"; // TODO(demo)
+export const TZ = "America/New_York";
 
 export const church = {
-  name: "TODO(demo) full name, exactly as the church writes it",
-  short: "TODO(demo) short name",
-  street: "",
-  streetNumber: "",
-  city: "",
-  stateCode: "",
-  state: "",
-  zip: "",
-  /** Their own words: a line from their Facebook intro, sign, flyer or old site. */
-  welcome: "",
-  /**
-   * The church phone, base64'd so it never sits in the HTML for scrapers:
-   * `printf 5551234567 | base64`. Rendered by components/Phone.tsx.
-   * Never type the digits into a page.
-   */
-  phoneB64: "",
-  mapsUrl: "",
-  facebook: "",
+  name: "The StoreHouse Church",
+  short: "The StoreHouse",
+  street: "Granville Corners",
+  streetNumber: "506",
+  suite: "Suite 21",
+  city: "Oxford",
+  stateCode: "NC",
+  state: "North Carolina",
+  zip: "27565",
+  /** Their own words — the Facebook intro and the Linktree bio. */
+  welcome: "House of Prayer | Praise | Worship. Christ at the Center.",
+  tagline: "A place to belong. A people to become.",
+  motto: "Gathering the Scattered. Restoring the Broken. Reaching The City.",
+  /** `printf 9199393462 | base64` — never type the digits into a page. */
+  phoneB64: "OTE5OTM5MzQ2Mg==",
+  /** Oxford itself. Their published address is a mailbox, not a meeting place. */
+  mapsUrl: "https://www.google.com/maps?q=Oxford,+NC+27565",
+  facebook: "https://www.facebook.com/share/1CNQEqePMV/",
   youtube: "",
+  linktree: "https://linktr.ee/storehousenc",
+  merch: "https://storehousenc.printful.me",
 };
 
 export const pastor = {
-  name: "",
+  name: "Aleik Heggie",
   title: "Pastor",
-  /** Honorific the church itself uses (Rev., Bishop, Apostle, Elder, Dr.). */
-  styled: "",
+  styled: "Pastor Aleik Heggie",
+  /** Their own site: "Aleik and Kyra Heggie are the founders and Senior Leaders". */
+  pair: "Aleik and Kyra Heggie",
+  role: "Founders and Senior Leaders",
 };
 
 /**
@@ -62,6 +75,7 @@ export type Service = {
   note: string;
 };
 
+/** Empty on purpose — see the note at the top of this file. */
 export const services: Service[] = [];
 
 /**
@@ -81,18 +95,83 @@ export type SpecialEvent = {
   href?: string;
 };
 
+/** Empty until they send a launch date. */
 export const events: SpecialEvent[] = [];
 
 /**
- * Online giving. Put their real Cash App / Givelify / Tithe.ly / PayPal link
- * in `url` and the Give page shows a button. Leave `url` empty and the page
- * says how to give in person and offers to help set one up.
+ * Online giving. Their Tithe.ly form, taken from linktr.ee/storehousenc.
  */
 export const giving = {
-  provider: "",
-  url: "",
-  label: "Give online",
+  provider: "Tithe.ly",
+  url: "https://give.tithe.ly/?formId=79aadd96-962e-46d1-9e2a-60698ddfa05c",
+  label: "Give through Tithe.ly",
 };
 
 /** Keep labels short: long uppercase labels wrap and break the header on phones. */
-export const nav: { href: string; label: string; short: string }[] = [];
+export const nav: { href: string; label: string; short: string }[] = [
+  { href: "/launch-team", label: "Launch Team", short: "Launch" },
+  { href: "/about", label: "About", short: "About" },
+  { href: "/community", label: "Our City", short: "City" },
+  { href: "/visit", label: "Visit", short: "Visit" },
+  { href: "/give", label: "Give", short: "Give" },
+  { href: "/contact", label: "Contact", short: "Contact" },
+];
+
+/** The five things they say they are called to do in Oxford (their Community Mission page). */
+export const pillars = [
+  {
+    title: "Community Care",
+    body: "Addressing food insecurity, clothing needs, essential resources and families experiencing hardship.",
+  },
+  {
+    title: "Next Generation Investment",
+    body: "Investing in children, teenagers and young adults through mentorship, leadership development, education and purpose discovery.",
+  },
+  {
+    title: "Economic Empowerment",
+    body: "Creating access to financial literacy, career development, entrepreneurship education and employment resources.",
+  },
+  {
+    title: "Family and Personal Restoration",
+    body: "Strengthening families through relationship education, mental health resource connections, support groups and personal development.",
+  },
+  {
+    title: "Spiritual Development",
+    body: "Creating opportunities for individuals to encounter Jesus, discover their identity, develop their gifts and grow through biblical discipleship.",
+  },
+];
+
+/**
+ * Oxford's own numbers, exactly as The StoreHouse published them on their
+ * Community Mission page, with the source line they cite.
+ */
+export const oxfordStats = {
+  source: "U.S. Census Bureau QuickFacts and the 2020–2024 American Community Survey",
+  rows: [
+    { value: "8,985", label: "people in Oxford", sub: "estimated population, 2025" },
+    { value: "28.3%", label: "living in poverty", sub: "more than one in four of our neighbours" },
+    { value: "22.9%", label: "under the age of 18", sub: "a city full of children" },
+    { value: "$43,054", label: "median household income", sub: "a year, for a whole household" },
+    { value: "45.6%", label: "employment rate", sub: "among working-age residents" },
+    { value: "19.2%", label: "hold a bachelor’s degree", sub: "of adults 25 and over" },
+  ],
+};
+
+/** Their own four ways in, from the "Everyone has something to contribute" graphic. */
+export const waysIn = [
+  { title: "Volunteer", body: "Give your time and talents.", href: "/launch-team" },
+  { title: "Partner", body: "Collaborate with the House.", href: "/contact" },
+  { title: "Give", body: "Invest in community impact.", href: "/give" },
+  { title: "Request support", body: "Connect with our team.", href: "/contact" },
+];
+
+/** The reasons people write in, taken from their own contact form. */
+export const contactTopics = [
+  "General Inquiry",
+  "I Want to Learn More",
+  "Join the Launch Team",
+  "Prayer Request",
+  "Spiritual Guidance",
+  "Community Partnership",
+  "Stay Connected",
+];

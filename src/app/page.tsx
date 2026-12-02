@@ -1,4 +1,263 @@
-// TODO(demo) the home page, built around this church's concept.
+import Image from "next/image";
+import Link from "next/link";
+import StoreHouse from "@/components/StoreHouse";
+import Wordmark from "@/components/Wordmark";
+import { church, giving, pastor, pillars, waysIn } from "@/lib/site";
+
 export default function Home() {
-  return <section className="p-10">Replace this page.</section>;
+  return (
+    <>
+      {/* ----------------------------------------------------------------
+          The hero. John 6:12 — the fragments gather into the lit house.
+         ---------------------------------------------------------------- */}
+      <section className="grain relative overflow-hidden border-b border-navyline/50 bg-navy">
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 pb-14 pt-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-24 lg:pt-24">
+          <div>
+            <p className="eyebrow text-gold">Oxford, North Carolina</p>
+
+            <h1 className="mt-7 text-cream">
+              <span className="sr-only">The StoreHouse Church, Oxford, North Carolina</span>
+              <span aria-hidden="true">
+                <Wordmark size="xl" />
+              </span>
+            </h1>
+
+            <p className="mt-9 max-w-xl font-display text-2xl leading-snug text-cream sm:text-[2rem]">
+              Gather the Remain. Build The StoreHouse.
+            </p>
+
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/75">
+              A house of refuge, restoration and preparation where people encounter Jesus,
+              discover their purpose and become who God has called them to be.
+            </p>
+
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/launch-team" className="btn btn-gold">
+                Join the launch team
+              </Link>
+              <Link href="/visit" className="btn btn-line">
+                Where we are
+              </Link>
+            </div>
+          </div>
+
+          <div className="-mx-2 sm:mx-0">
+            <StoreHouse className="w-full" />
+          </div>
+        </div>
+
+        {/* the verse the whole house is named after */}
+        <div className="relative z-10 border-t border-navyline/50">
+          <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+            <blockquote className="font-display text-xl italic leading-snug text-gold sm:text-2xl">
+              “Gather up the fragments that remain, that nothing be lost.”
+            </blockquote>
+            <p className="eyebrow mt-3 text-cream/50">John 6:12 · and Matthew 3:12</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------------
+          There is a place for you here — their words, their heading.
+         ---------------------------------------------------------------- */}
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <h2 className="font-display text-4xl leading-tight text-cream sm:text-5xl" data-reveal>
+            There is a place
+            <br />
+            for you here.
+          </h2>
+          <div className="space-y-6 text-lg leading-relaxed text-cream/80" data-reveal>
+            <p>
+              We exist to welcome the scattered, embrace the overlooked, restore the wounded,
+              develop God-given gifts, and equip people to become faithful disciples of Jesus
+              Christ.
+            </p>
+            <p className="font-display text-2xl italic leading-snug text-gold">
+              Regardless of where you have been, what you have experienced or where you are in
+              your spiritual journey, there is room for you in the House.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------------
+          Mission and vision.
+         ---------------------------------------------------------------- */}
+      <section className="grain border-y border-navyline/50 bg-navy">
+        <div className="relative z-10 mx-auto grid max-w-6xl gap-px bg-navyline/40 sm:grid-cols-2">
+          <div className="bg-navy p-8 sm:p-12" data-reveal>
+            <p className="eyebrow text-gold">Our Mission</p>
+            <h2 className="mt-5 font-display text-3xl text-cream">What we are called to do.</h2>
+            <p className="mt-6 leading-relaxed text-cream/75">
+              To gather the remain and build a Christ-centered place of refuge and preparation
+              where the scattered are received, the wounded are restored, the overlooked are
+              embraced, and believers are equipped through biblical truth to live faithfully and
+              prepare for the return of Jesus Christ.
+            </p>
+          </div>
+          <div className="bg-navy p-8 sm:p-12" data-reveal>
+            <p className="eyebrow text-gold">Our Vision</p>
+            <h2 className="mt-5 font-display text-3xl text-cream">What we are building.</h2>
+            <p className="mt-6 leading-relaxed text-cream/75">
+              To become a house where people encounter Jesus Christ, experience genuine belonging,
+              discover and develop their God-given gifts, and grow into spiritually mature
+              disciples who demonstrate authentic worship through how they live.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------------
+          The launch team — the one thing they are actually asking for.
+         ---------------------------------------------------------------- */}
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div data-reveal>
+            <p className="eyebrow text-gold">Join the launch team</p>
+            <h2 className="mt-5 font-display text-4xl leading-tight text-cream sm:text-5xl">
+              Help us build the house.
+            </h2>
+            <div className="mt-7 space-y-5 text-lg leading-relaxed text-cream/80">
+              <p>
+                Something new is taking root in Oxford, North Carolina, and we invite you to be
+                part of the beginning.
+              </p>
+              <p>
+                We are gathering individuals who have a heart for God, a love for people and a
+                willingness to serve. Whether you are discovering your gifts, looking for a place
+                to belong or ready to use what God has placed inside of you, there is a place for
+                you here.
+              </p>
+              <p className="font-display text-3xl italic text-gold">Come build with us.</p>
+            </div>
+            <Link href="/launch-team" className="btn btn-gold mt-9">
+              Become a launch team member
+            </Link>
+          </div>
+
+          <div data-reveal>
+            <p className="eyebrow text-cream/50">Everyone has something to contribute</p>
+            <ul className="mt-5 grid gap-px bg-navyline/40 sm:grid-cols-2 lg:grid-cols-1">
+              {waysIn.map((w) => (
+                <li key={w.title} className="bg-night">
+                  <Link href={w.href} className="group block p-6 transition-colors hover:bg-navy">
+                    <h3 className="font-display text-2xl text-cream group-hover:text-gold">
+                      {w.title}
+                    </h3>
+                    <p className="mt-1.5 text-cream/65">{w.body}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------------
+          Our heart for Oxford.
+         ---------------------------------------------------------------- */}
+      <section className="grain border-y border-navyline/50 bg-navy">
+        <div className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+          <p className="eyebrow text-gold" data-reveal>
+            Our heart for Oxford
+          </p>
+          <h2
+            className="mt-5 max-w-3xl font-display text-4xl leading-tight text-cream sm:text-5xl"
+            data-reveal
+          >
+            We are here for more than Sundays.
+          </h2>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-cream/80" data-reveal>
+            We are not simply planting a church in Oxford. We are planting ourselves in Oxford.
+            When our community thrives, we celebrate. When our community hurts, we respond. When
+            our community faces challenges, we seek to become part of the solution.
+          </p>
+
+          <ul className="mt-12 grid gap-px bg-navyline/40 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+            {pillars.map((p) => (
+              <li key={p.title} className="bg-navy p-7">
+                <h3 className="font-display text-2xl leading-tight text-gold">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-cream/70">{p.body}</p>
+              </li>
+            ))}
+            <li className="flex items-center bg-navy p-7">
+              <Link href="/community" className="btn btn-line">
+                Our city, in numbers
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------------
+          Aleik and Kyra.
+         ---------------------------------------------------------------- */}
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div data-reveal>
+            <Image
+              src="/photos/aleik-and-kyra-heggie.jpg"
+              alt="Aleik and Kyra Heggie seated side by side against a dark backdrop, her hand resting on his arm."
+              width={1365}
+              height={2048}
+              className="w-full object-cover"
+              sizes="(min-width: 1024px) 380px, 100vw"
+            />
+          </div>
+          <div data-reveal>
+            <p className="eyebrow text-gold">Meet our senior leaders</p>
+            <h2 className="mt-5 font-display text-4xl leading-tight text-cream sm:text-5xl">
+              {pastor.pair}
+            </h2>
+            <div className="mt-7 space-y-5 leading-relaxed text-cream/80">
+              <p>
+                Aleik and Kyra Heggie are the founders and Senior Leaders of The StoreHouse Church
+                in Oxford, North Carolina. With years of experience in ministry, creative worship,
+                and discipleship, they share a passion for seeing people encounter Jesus in a real
+                and transformative way.
+              </p>
+              <p>
+                Rooted in John 6:12 and Matthew 3:12, they believe God has commissioned them to
+                gather the remnant and build a house where His presence is prioritized, His truth
+                is uncompromised, and His people can find belonging.
+              </p>
+            </div>
+            <Link href="/about" className="btn btn-line mt-8">
+              Read their story
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------------------------------------------
+          Giving.
+         ---------------------------------------------------------------- */}
+      <section className="grain border-t border-navyline/50 bg-navy">
+        <div className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div data-reveal>
+              <p className="eyebrow text-gold">Give</p>
+              <h2 className="mt-5 max-w-2xl font-display text-4xl leading-tight text-cream">
+                Every gift goes into a house that is still being built.
+              </h2>
+              <p className="mt-5 max-w-xl leading-relaxed text-cream/75">
+                Giving at The StoreHouse runs through {giving.provider}. It goes into the launch,
+                and into the meals, school supplies and resources we want to put into{" "}
+                {church.city}’s hands.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col" data-reveal>
+              <a href={giving.url} className="btn btn-gold" rel="noreferrer">
+                {giving.label}
+              </a>
+              <Link href="/give" className="btn btn-line">
+                Other ways to give
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }
