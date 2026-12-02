@@ -87,11 +87,18 @@ export default function Visit() {
 
           <div data-reveal>
             <div className="aspect-[4/3] w-full border border-navyline/40 bg-navy">
-              {/* not lazy: it is the only thing in this column, and a blank
-                  rectangle is worse than a few kilobytes */}
+              {/*
+                This is where `maps?q=…&output=embed` lands after its redirect.
+                Use it directly: the 301 itself is served with
+                `X-Frame-Options: SAMEORIGIN`, so framing the short form gives
+                you a blank rectangle. Not lazy-loaded either — it is the only
+                thing in this column.
+              */}
               <iframe
                 title={`Map of ${church.city}, ${church.state}`}
-                src={`https://www.google.com/maps?q=${church.city},+${church.stateCode}+${church.zip}&output=embed`}
+                src={`https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1s${encodeURIComponent(
+                  `${church.city}, ${church.stateCode} ${church.zip}`,
+                )}`}
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-full w-full"
               />
