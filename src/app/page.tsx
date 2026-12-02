@@ -250,9 +250,9 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col" data-reveal>
-              <a href={giving.url} className="btn btn-gold" rel="noreferrer">
-                {giving.label}
-              </a>
+              <Link href="/give" className="btn btn-gold">
+                Give online
+              </Link>
               <Link href="/give" className="btn btn-line">
                 Other ways to give
               </Link>
