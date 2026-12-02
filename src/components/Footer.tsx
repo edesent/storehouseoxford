@@ -41,6 +41,16 @@ export default function Footer() {
                 </a>
               </li>
               <li>
+                <a href={church.instagram} className="hover:text-gold" rel="noreferrer">
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href={church.youtube} className="hover:text-gold" rel="noreferrer">
+                  YouTube
+                </a>
+              </li>
+              <li>
                 <a href={church.merch} className="hover:text-gold" rel="noreferrer">
                   StoreHouse merch
                 </a>

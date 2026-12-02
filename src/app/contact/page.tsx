@@ -60,6 +60,22 @@ export default function Contact() {
                   </dd>
                 </div>
                 <div>
+                  <dt className="text-sm text-cream/50">Instagram</dt>
+                  <dd className="mt-1">
+                    <a href={church.instagram} className="hover:text-gold" rel="noreferrer">
+                      {church.instagramHandle}
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-cream/50">YouTube</dt>
+                  <dd className="mt-1">
+                    <a href={church.youtube} className="hover:text-gold" rel="noreferrer">
+                      @thestorehousenc
+                    </a>
+                  </dd>
+                </div>
+                <div>
                   <dt className="text-sm text-cream/50">Mail</dt>
                   <dd className="time mt-1 leading-relaxed">
                     {church.streetNumber} {church.street}, {church.suite}

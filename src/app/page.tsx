@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import StoreHouse from "@/components/StoreHouse";
+import Watch from "@/components/Watch";
 import Wordmark from "@/components/Wordmark";
 import { church, giving, pastor, pillars, waysIn } from "@/lib/site";
 
@@ -241,6 +242,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Watch live / latest message — from his intake form. */}
+      <Watch />
 
       {/* ----------------------------------------------------------------
           Giving.

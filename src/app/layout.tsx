@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
+import { chat } from "@/lib/chat";
 import { church, isDemo, pastor, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -69,7 +70,7 @@ const jsonLd = {
     addressCountry: "US",
   },
   founder: { "@type": "Person", name: pastor.name },
-  sameAs: [church.facebook, church.linktree, church.youtube].filter(Boolean),
+  sameAs: [church.facebook, church.instagram, church.youtube, church.linktree].filter(Boolean),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -84,6 +85,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Reveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {/* Chat with the pastor (his intake form): lands in #website-livechats in their Slack. */}
+        <script
+          src={`${chat.api}/widget/wbc-chat.js`}
+          data-api={chat.api}
+          data-key={chat.bubbleKey}
+          data-agent-icon-url={`${siteUrl}/photos/pastor-aleik.jpg`}
+          data-header-subtitle="Pastor Aleik Heggie"
+          data-greeting-message="Welcome to The StoreHouse! Questions about the launch, prayer, or anything else? Ask here."
+          data-accent-color="#f0c34f"
+          data-brand-color="#111a37"
+          defer
+        />
       </body>
     </html>
   );

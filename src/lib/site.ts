@@ -43,8 +43,12 @@ export const church = {
   motto: "Gathering the Scattered. Restoring the Broken. Reaching The City.",
   /** Oxford itself. Their published address is a mailbox, not a meeting place. */
   mapsUrl: "https://www.google.com/maps?q=Oxford,+NC+27565",
-  facebook: "https://www.facebook.com/share/1CNQEqePMV/",
-  youtube: "",
+  /** Social links from his intake form (2026-12-02). */
+  facebook: "https://www.facebook.com/share/1MTWejadQa/",
+  instagram: "https://www.instagram.com/storehousechurch.nc/",
+  instagramHandle: "@storehousechurch.nc",
+  youtube: "https://www.youtube.com/@thestorehousenc",
+  youtubeChannelId: "UCyR93vTADM8xyXKa6nHD8IQ",
   linktree: "https://linktr.ee/storehousenc",
   merch: "https://storehousenc.printful.me",
 };
