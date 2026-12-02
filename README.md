@@ -75,8 +75,8 @@ Preview: https://storehouseoxford.elijahdesent.com (hidden from search engines; 
 - **Events expire by themselves.** Each event has `endsOn`; the pages re-render
   hourly (`revalidate = 3600` in `layout.tsx`). Keep that line.
 - **Forms** post to `/api/form`, which sends to the Slack/Teams webhook in
-  `FORM_WEBHOOK_URL`. Until that env var is set, the form tells people to message the church on Facebook
-  the church. Spam defences: signed load-time token, honeypot, rate limit, no
+  `FORM_WEBHOOK_URL`. Until that env var is set, the form tells people to message the
+  church on Facebook. Spam defences: signed load-time token, honeypot, rate limit, no
   links in free text. The contact form’s reasons and its thank-you message
   (“You’re connected to the House!”) are your own wording, copied across.
 
