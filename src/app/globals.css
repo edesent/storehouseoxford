@@ -149,6 +149,11 @@ body {
   .field::placeholder {
     color: #8a90ad;
   }
+  /* a dark select needs its option list told as well, or it opens white on white */
+  select.field option {
+    background: var(--night);
+    color: var(--cream);
+  }
 
   /* Scroll reveals. Content is visible without JavaScript. */
   .js [data-reveal]:not([data-in]) {

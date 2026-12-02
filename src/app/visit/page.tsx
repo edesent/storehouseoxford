@@ -86,13 +86,12 @@ export default function Visit() {
           </div>
 
           <div data-reveal>
-            <div className="aspect-[4/3] w-full border border-navyline/40">
+            <div className="aspect-[4/3] w-full border border-navyline/40 bg-navy">
+              {/* not lazy: it is the only thing in this column, and a blank
+                  rectangle is worse than a few kilobytes */}
               <iframe
                 title={`Map of ${church.city}, ${church.state}`}
-                src={`https://www.google.com/maps?q=${encodeURIComponent(
-                  `${church.city}, ${church.stateCode} ${church.zip}`,
-                )}&output=embed`}
-                loading="lazy"
+                src={`https://www.google.com/maps?q=${church.city},+${church.stateCode}+${church.zip}&output=embed`}
                 referrerPolicy="no-referrer-when-downgrade"
                 className="h-full w-full"
               />

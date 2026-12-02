@@ -141,7 +141,7 @@ export default function Community() {
                 alt="A family of five photographed together against a dark backdrop — two adults and three children in black tops and blue jeans."
                 width={1365}
                 height={2048}
-                className="w-full object-cover"
+                className="aspect-[4/5] w-full object-cover object-top"
                 sizes="(min-width: 1024px) 420px, 100vw"
               />
             </div>
