@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LaunchForm from "@/components/LaunchForm";
 import PageHead from "@/components/PageHead";
-import { waysIn } from "@/lib/site";
+import PhotoBand from "@/components/PhotoBand";
+import { waysIn, pillars } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Join the launch team",
@@ -52,6 +53,8 @@ export default function LaunchTeam() {
         }
         lead="Something new is taking root in Oxford, North Carolina, and we invite you to be part of the beginning."
       />
+
+      <PhotoBand {...pillars[4].photo} position="center 12%" />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">

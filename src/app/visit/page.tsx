@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import PhotoBand from "@/components/PhotoBand";
 import Phone from "@/components/Phone";
-import { church, services } from "@/lib/site";
+import { church, services, pillars } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Visit",
@@ -43,6 +44,8 @@ export default function Visit() {
         }
         lead="The StoreHouse is a church plant. We are gathering a launch team first and a congregation second, which means we would rather tell you the truth than give you a time to turn up to."
       />
+
+      <PhotoBand {...pillars[3].photo} position="center 45%" />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">

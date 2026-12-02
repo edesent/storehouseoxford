@@ -117,26 +117,34 @@ export const nav: { href: string; label: string; short: string }[] = [
   { href: "/contact", label: "Contact", short: "Contact" },
 ];
 
-/** The five things they say they are called to do in Oxford (their Community Mission page). */
+/**
+ * The five things they say they are called to do in Oxford (their Community Mission page).
+ * Photos sent by Pastor Heggie (2026-12-02), one per pillar.
+ */
 export const pillars = [
   {
     title: "Community Care",
+    photo: { src: "/photos/community-care.jpg", alt: "Volunteers handing out bags of groceries and canned goods across a table in a school hallway.", width: 1320, height: 880 },
     body: "Addressing food insecurity, clothing needs, essential resources and families experiencing hardship.",
   },
   {
     title: "Next Generation Investment",
+    photo: { src: "/photos/next-generation.jpg", alt: "A mentor and a teenager working through a notebook together at a library table.", width: 1320, height: 868 },
     body: "Investing in children, teenagers and young adults through mentorship, leadership development, education and purpose discovery.",
   },
   {
     title: "Economic Empowerment",
+    photo: { src: "/photos/economic-empowerment.jpg", alt: "A woman teaching a financial literacy class, “Steps to Financial Success” on the screen behind her.", width: 1320, height: 869 },
     body: "Creating access to financial literacy, career development, entrepreneurship education and employment resources.",
   },
   {
     title: "Family and Personal Restoration",
+    photo: { src: "/photos/family-restoration.jpg", alt: "A mother, father and three children sitting together on a couch, talking with a counselor.", width: 1320, height: 1292 },
     body: "Strengthening families through relationship education, mental health resource connections, support groups and personal development.",
   },
   {
     title: "Spiritual Development",
+    photo: { src: "/photos/prayer-circle.jpg", alt: "Young adults sitting in a circle on the floor holding hands in prayer, Bibles open in the middle.", width: 1320, height: 1291 },
     body: "Creating opportunities for individuals to encounter Jesus, discover their identity, develop their gifts and grow through biblical discipleship.",
   },
 ];

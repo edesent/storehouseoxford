@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
+import PhotoBand from "@/components/PhotoBand";
 import Phone from "@/components/Phone";
-import { church, giving } from "@/lib/site";
+import { church, giving, pillars } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Give",
@@ -26,6 +27,8 @@ export default function Give() {
         }
         lead="Giving here is not paying for a building we already have. It is the launch, the chairs, the meals, the school supplies and the resources we want to put into Oxford’s hands."
       />
+
+      <PhotoBand {...pillars[0].photo} position="center 40%" />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">

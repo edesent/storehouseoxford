@@ -178,12 +178,22 @@ export default function Home() {
 
           <ul className="mt-12 grid gap-px bg-navyline/40 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
             {pillars.map((p) => (
-              <li key={p.title} className="bg-navy p-7">
-                <h3 className="font-display text-2xl leading-tight text-gold">{p.title}</h3>
-                <p className="mt-3 leading-relaxed text-cream/70">{p.body}</p>
+              <li key={p.title} className="bg-navy">
+                <Image
+                  src={p.photo.src}
+                  alt={p.photo.alt}
+                  width={p.photo.width}
+                  height={p.photo.height}
+                  className="aspect-[4/3] w-full object-cover"
+                  sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
+                />
+                <div className="p-7">
+                  <h3 className="font-display text-2xl leading-tight text-gold">{p.title}</h3>
+                  <p className="mt-3 leading-relaxed text-cream/70">{p.body}</p>
+                </div>
               </li>
             ))}
-            <li className="flex items-center bg-navy p-7">
+            <li className="flex items-center justify-center bg-navy p-7">
               <Link href="/community" className="btn btn-line">
                 Our city, in numbers
               </Link>
@@ -252,9 +262,6 @@ export default function Home() {
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col" data-reveal>
               <Link href="/give" className="btn btn-gold">
                 Give online
-              </Link>
-              <Link href="/give" className="btn btn-line">
-                Other ways to give
               </Link>
             </div>
           </div>

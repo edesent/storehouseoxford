@@ -97,7 +97,10 @@ export default function Community() {
         </h2>
         <ol className="mt-10 divide-y divide-navyline/40 border-y border-navyline/40" data-reveal>
           {pillars.map((p, i) => (
-            <li key={p.title} className="grid gap-3 py-7 sm:grid-cols-[4rem_1fr] sm:gap-8">
+            <li
+              key={p.title}
+              className="grid gap-5 py-8 sm:grid-cols-[4rem_1fr] sm:gap-8 lg:grid-cols-[4rem_1fr_20rem] lg:items-center"
+            >
               <span className="time text-3xl leading-none text-gold/60">
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -105,6 +108,14 @@ export default function Community() {
                 <h3 className="font-display text-2xl text-cream sm:text-3xl">{p.title}</h3>
                 <p className="mt-2 max-w-2xl leading-relaxed text-cream/70">{p.body}</p>
               </div>
+              <Image
+                src={p.photo.src}
+                alt={p.photo.alt}
+                width={p.photo.width}
+                height={p.photo.height}
+                className="aspect-[3/2] w-full object-cover sm:col-start-2 lg:col-start-3"
+                sizes="(min-width: 1024px) 320px, 100vw"
+              />
             </li>
           ))}
         </ol>
