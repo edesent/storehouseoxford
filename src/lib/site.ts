@@ -32,7 +32,7 @@ export const church = {
   short: "The StoreHouse",
   street: "Granville Corners",
   streetNumber: "506",
-  suite: "Suite 21",
+  suite: "21",
   city: "Oxford",
   stateCode: "NC",
   state: "North Carolina",
