@@ -1,10 +1,22 @@
 "use client";
 
+import Conversation from "@/components/Conversation";
 import { useForm } from "@/components/useForm";
 
 /** "House of Prayer" is the first line of their Facebook intro. */
 export default function PrayerForm() {
-  const { submit, status, error } = useForm("prayer");
+  const { submit, status, error, chat, reset } = useForm("prayer");
+
+  if (chat) {
+    return (
+      <div>
+        {status === "sent" && (
+          <p className="mb-5 font-display text-3xl text-gold">We have it, and we will pray.</p>
+        )}
+        <Conversation session={chat} onReset={reset} />
+      </div>
+    );
+  }
 
   if (status === "sent") {
     return (

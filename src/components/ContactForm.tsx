@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Conversation from "@/components/Conversation";
 import { useForm } from "@/components/useForm";
 
 /**
@@ -22,8 +23,19 @@ export default function ContactForm({
   submit?: string;
   showTopic?: boolean;
 }) {
-  const { submit, status, error } = useForm("contact");
+  const { submit, status, error, chat, reset } = useForm("contact");
   const [topic, setTopic] = useState(defaultTopic);
+
+  if (chat) {
+    return (
+      <div>
+        {status === "sent" && (
+          <p className="mb-5 font-display text-3xl text-gold">You’re connected to the House!</p>
+        )}
+        <Conversation session={chat} onReset={reset} />
+      </div>
+    );
+  }
 
   if (status === "sent") {
     return (

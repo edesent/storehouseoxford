@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
+import { chat } from "@/lib/chat";
 import { church } from "@/lib/site";
 
 /**
@@ -7,11 +8,16 @@ import { church } from "@/lib/site";
  * Add a kind (e.g. "pantry", "ride") by writing another *Message() function
  * below and a branch in POST.
  *
- * Messages are emailed to the pastor through Resend (RESEND_API_KEY, FORM_TO,
- * optional FORM_FROM), with Reply-To set to the visitor when they left an
- * email. FORM_WEBHOOK_URL (Slack/Teams) still works as well, or instead.
- * Until one of them is set the endpoint answers 503 and the form honestly
- * tells people to message the church on Facebook.
+ * Every message first opens a conversation in the church's Slack through the
+ * website chat backend (src/lib/chat.ts). The response carries the session id,
+ * so the form turns into a live conversation on the page: the pastor answers
+ * in the Slack thread and the visitor can keep writing back.
+ *
+ * If the chat can't take it (Slack not connected yet, backend down), the
+ * message is emailed instead through Resend (RESEND_API_KEY, FORM_TO,
+ * optional FORM_FROM), with Reply-To set to the visitor. FORM_WEBHOOK_URL
+ * (Slack/Teams) also still works. With none of those, the endpoint answers
+ * 503 and the form tells people to message the church on Facebook.
  *
  * Spam defences: a signed load-time token (GET) that must be at least 3
  * seconds old, a honeypot field, a per-IP rate limit, an allowlist of fields,
@@ -127,6 +133,36 @@ function contactMessage(b: Body) {
 const plain = (t: string) =>
   t.replace(/\*([^*\n]+)\*/g, "$1").replace(/(^|\n)_([^_\n]+)_/g, "$1$2").replace(/(^|\n)>/g, "$1");
 
+/** Start a chat thread for this submission. Returns the session, or null if chat can't take it. */
+async function startChat(body: Body, text: string) {
+  const isPrayer = body.kind === "prayer";
+  const name = clean(body.name, 80) || (isPrayer ? "Someone (anonymous prayer request)" : "");
+  const contact = isPrayer ? clean(body.contact, 120) : "";
+  const email = isPrayer ? (contact.includes("@") ? contact : "") : clean(body.email, 120);
+  const phone = isPrayer ? (contact.includes("@") ? "" : contact) : clean(body.phone, 40);
+  try {
+    const start = await fetch(`${chat.api}/api/chat/start`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ apiKey: chat.key, source: "form", name, phone, email }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!start.ok) throw new Error(`chat start ${start.status}`);
+    const { sessionId, name: shownName } = (await start.json()) as { sessionId: string; name: string };
+    const first = await fetch(`${chat.api}/api/chat/message`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId, text: text.slice(0, 1990) }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!first.ok) throw new Error(`chat message ${first.status}`);
+    return { sessionId, name: shownName };
+  } catch (err) {
+    console.error("chat delivery failed, falling back", err);
+    return null;
+  }
+}
+
 async function sendEmail(key: string, to: string, text: string, visitorEmail: string, host: string) {
   const replyTo = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(visitorEmail) ? visitorEmail : undefined;
   const subject = plain(text.split("\n")[0]).replace(` — ${church.short} website`, "").replace(/^\W+/, "");
@@ -170,6 +206,9 @@ export async function POST(request: Request) {
   if (!built) return NextResponse.json({ error: "Unknown form." }, { status: 400 });
   if ("spam" in built) return fake();
   if ("error" in built) return NextResponse.json({ error: built.error }, { status: 400 });
+
+  const conversation = await startChat(body, built.text);
+  if (conversation) return NextResponse.json({ ok: true, chat: conversation });
 
   const resendKey = process.env.RESEND_API_KEY;
   const to = process.env.FORM_TO;
