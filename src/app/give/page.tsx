@@ -37,12 +37,30 @@ export default function Give() {
                   Through {giving.provider}
                 </h2>
                 <p className="mt-4 leading-relaxed text-cream/75">
-                  One-off or repeating, card or bank. It opens in {giving.provider}’s own secure
+                  One-off or repeating, card or bank. This is {giving.provider}’s own secure
                   form — we never see your card details.
                 </p>
-                <a href={giving.url} className="btn btn-gold mt-8" rel="noreferrer">
-                  {giving.label}
-                </a>
+                <div className="mt-8 overflow-hidden rounded-sm bg-white">
+                  <iframe
+                    src={giving.url}
+                    title={`Give to The StoreHouse through ${giving.provider}`}
+                    className="block h-[860px] w-full border-0"
+                    allow="payment"
+                    loading="lazy"
+                  />
+                </div>
+                <p className="mt-4 text-sm text-cream/60">
+                  Form not loading?{" "}
+                  <a
+                    href={giving.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline underline-offset-4 hover:text-gold"
+                  >
+                    Open it in a new tab
+                  </a>
+                  .
+                </p>
               </div>
             </div>
 
