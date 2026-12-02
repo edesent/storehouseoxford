@@ -86,7 +86,19 @@ export default function Visit() {
           </div>
 
           <div data-reveal>
-            <div className="aspect-[4/3] w-full border border-navyline/40 bg-navy">
+            <div className="relative aspect-[4/3] w-full overflow-hidden border border-navyline/40 bg-navy">
+              {/*
+                Behind the map, not instead of it. If Google ever fails to
+                paint — blocked embed, no network, a locked-down browser —
+                this is what is there, rather than an empty rectangle.
+              */}
+              <div className="grain absolute inset-0 flex flex-col items-center justify-center bg-navy text-center">
+                <span className="relative z-10 eyebrow text-gold">We are planting in</span>
+                <span className="relative z-10 mt-3 font-display text-4xl text-cream">
+                  {church.city}, {church.stateCode}
+                </span>
+                <span className="time relative z-10 mt-2 text-cream/50">{church.zip}</span>
+              </div>
               {/*
                 This is where `maps?q=…&output=embed` lands after its redirect.
                 Use it directly: the 301 itself is served with
@@ -100,7 +112,7 @@ export default function Visit() {
                   `${church.city}, ${church.stateCode} ${church.zip}`,
                 )}`}
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full"
+                className="absolute inset-0 h-full w-full border-0"
               />
             </div>
             <p className="mt-3 text-sm text-cream/50">
