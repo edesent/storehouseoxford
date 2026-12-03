@@ -48,6 +48,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Keep the pastor chat available without covering focal page photography on phones. */
+@media (max-width: 640px) {
+  #wbc-greeting-popup {
+    display: none !important;
+  }
+}
+
 ::selection {
   background: var(--gold);
   color: var(--night);
