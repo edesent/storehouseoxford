@@ -64,7 +64,7 @@ export default function About() {
                 alt="Aleik and Kyra Heggie with their family."
                 width={1000}
                 height={1500}
-                className="w-full object-cover"
+                className="aspect-[4/5] w-full object-cover object-[center_75%]"
                 sizes="(min-width: 1024px) 400px, 100vw"
               />
               <p className="eyebrow mt-4 text-cream/50">
