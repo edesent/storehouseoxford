@@ -60,8 +60,8 @@ export default function About() {
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div data-reveal>
               <Image
-                src="/photos/aleik-and-kyra-heggie.jpg"
-                alt="Aleik and Kyra Heggie standing together holding hands against a plain light backdrop."
+                src="https://o3hectmev11nr3rl.public.blob.vercel-storage.com/church-uploads/6U_LG4mlgLmG__6_JUxCq0FXeSZVjwl5/IMG_0485-Mx2v4IGX6D3M9k5UxFSMTXCw2ShCZS.jpeg"
+                alt="Aleik and Kyra Heggie with their family."
                 width={1000}
                 height={1500}
                 className="w-full object-cover"
