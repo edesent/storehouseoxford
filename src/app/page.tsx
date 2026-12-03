@@ -210,10 +210,10 @@ export default function Home() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div data-reveal>
             <Image
-              src="/photos/aleik-and-kyra-heggie.jpg"
+              src="/photos/aleik-and-kyra-heggie-home.jpg"
               alt="Aleik and Kyra Heggie standing together holding hands against a plain light backdrop."
-              width={1000}
-              height={1500}
+              width={800}
+              height={1200}
               className="w-full object-cover"
               sizes="(min-width: 1024px) 380px, 100vw"
             />
