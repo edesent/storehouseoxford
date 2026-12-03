@@ -211,9 +211,9 @@ export default function Home() {
           <div data-reveal>
             <Image
               src="/photos/aleik-and-kyra-heggie.jpg"
-              alt="Aleik and Kyra Heggie seated side by side against a dark backdrop, her hand resting on his arm."
-              width={1365}
-              height={2048}
+              alt="Aleik and Kyra Heggie standing together holding hands against a plain light backdrop."
+              width={1000}
+              height={1500}
               className="w-full object-cover"
               sizes="(min-width: 1024px) 380px, 100vw"
             />
