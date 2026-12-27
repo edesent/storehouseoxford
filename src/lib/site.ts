@@ -115,7 +115,7 @@ export const nav: { href: string; label: string; short: string }[] = [
   { href: "/about", label: "About", short: "About" },
   { href: "/community", label: "Our City", short: "City" },
   { href: "/visit", label: "Visit", short: "Visit" },
-  { href: "/give", label: "Give", short: "Give" },
+  { href: "https://give.tithe.ly/?formId=79aadd96-962e-46d1-9e2a-60698ddfa05c", label: "Give", short: "Give" },
   { href: "/contact", label: "Contact", short: "Contact" },
 ];
 
