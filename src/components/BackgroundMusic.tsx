@@ -49,7 +49,9 @@ export default function BackgroundMusic() {
       <audio
         ref={audioRef}
         src="https://www.dropbox.com/scl/fi/skw6saf9rql5mlz7ie41s/storehouse-background-music.wav?rlkey=4si38d2n8wg2o1p9bz7r1769y&raw=1"
+        autoPlay
         loop
+        playsInline
         preload="auto"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
