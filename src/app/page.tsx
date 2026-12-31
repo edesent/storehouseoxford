@@ -8,6 +8,56 @@ import { church, giving, pastor, pillars, waysIn } from "@/lib/site";
 export default function Home() {
   return (
     <>
+      {/* New Year's Day 2027 gathering */}
+      <section aria-labelledby="shift-night-title" className="grain relative border-b border-gold/30 bg-night">
+        <div className="relative z-10 mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+            <div>
+              <p className="eyebrow text-gold">New Year's Day · Friday, January 1, 2027</p>
+              <h2 id="shift-night-title" className="mt-3 font-display text-4xl leading-tight text-cream sm:text-6xl">
+                SHIFT NIGHT
+              </h2>
+              <p className="mt-4 font-display text-xl italic leading-snug text-gold sm:text-2xl">
+                Release what was. Embrace what God is doing now.
+              </p>
+              <p className="mt-4 max-w-lg leading-relaxed text-cream/75">
+                Begin the new year in His presence with worship, prayer and the Word.
+                Come as you are. Everyone is welcome.
+              </p>
+            </div>
+
+            <div className="border border-navyline/60 bg-navy p-6 sm:p-8">
+              <p className="eyebrow text-gold">Two gatherings. One location.</p>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <p className="font-display text-xl leading-snug text-cream">We Got Food At The House</p>
+                  <p className="mt-2 text-cream/75">Free community meal</p>
+                  <p className="time mt-1 text-gold">3:30 PM to 4:30 PM</p>
+                </div>
+                <div>
+                  <p className="font-display text-xl leading-snug text-cream">Shift Night</p>
+                  <p className="mt-2 text-cream/75">Worship, prayer and the Word</p>
+                  <p className="time mt-1 text-gold">4:30 PM to 6:30 PM</p>
+                </div>
+              </div>
+              <div className="mt-6 border-t border-navyline/60 pt-5">
+                <p className="leading-relaxed text-cream/80">
+                  125 Orange St<br />Oxford, NC 27565
+                </p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&amp;query=125%20Orange%20St%2C%20Oxford%2C%20NC%2027565"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-gold mt-5"
+                >
+                  Get directions
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ----------------------------------------------------------------
           The hero. John 6:12 — the fragments gather into the lit house.
          ---------------------------------------------------------------- */}
