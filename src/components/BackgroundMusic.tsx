@@ -56,7 +56,7 @@ export default function BackgroundMusic() {
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       />
-      <div className="fixed bottom-5 right-5 z-50 flex items-center gap-3">
+      <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3">
         <button
           type="button"
           onClick={togglePlay}
