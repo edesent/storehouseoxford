@@ -55,6 +55,29 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <div className="mx-auto mt-10 grid max-w-4xl gap-6 sm:grid-cols-2 sm:items-start sm:gap-8">
+            <a href="/events/shift-night-2027.jpg" target="_blank" rel="noopener noreferrer" className="block border border-navyline/60">
+              <Image
+                src="/events/shift-night-2027.jpg"
+                alt="Official Shift Night flyer: January 1, 2027 at 4:30 PM, 125 Orange St, Oxford, NC. Worship by Ashley Heggie, Minister Aleik Heggie, and reflections from the Word by Pastor Tameka Heggie and Kyra Heggie."
+                width={1229}
+                height={1536}
+                sizes="(min-width: 1024px) 430px, (min-width: 640px) 45vw, 100vw"
+                className="h-auto w-full"
+              />
+            </a>
+            <a href="/events/we-got-food-at-the-house-2027.jpg" target="_blank" rel="noopener noreferrer" className="block border border-navyline/60">
+              <Image
+                src="/events/we-got-food-at-the-house-2027.jpg"
+                alt="We Got Food At The House: free community meal, January 1, 2027 from 3:30 PM to 4:30 PM at 125 Orange St, Oxford, NC 27565. Everyone is welcome."
+                width={1122}
+                height={1402}
+                sizes="(min-width: 1024px) 430px, (min-width: 640px) 45vw, 100vw"
+                className="h-auto w-full"
+              />
+            </a>
+          </div>
         </div>
       </section>
 
