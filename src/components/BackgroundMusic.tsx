@@ -59,23 +59,6 @@ export default function BackgroundMusic() {
       <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-3">
         <button
           type="button"
-          onClick={togglePlay}
-          aria-label={isPlaying ? "Pause background music" : "Play background music"}
-          title={isPlaying ? "Pause music" : "Play music"}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-[#c9a45c] bg-transparent text-[#c9a45c] shadow-sm transition hover:bg-[#c9a45c]/10"
-        >
-          {isPlaying ? (
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-              <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-          )}
-        </button>
-        <button
-          type="button"
           onClick={toggleMute}
           aria-label={isMuted ? "Unmute background music" : "Mute background music"}
           title={isMuted ? "Unmute music" : "Mute music"}
